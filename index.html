@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Свадьба Амира и Азизы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marck+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+/* Layout: конверт с восковой печатью на весь экран → по тапу раскрывается одна длинная открытка из цветочных карточек */
+:root{
+  --blush:#fff2f5;
+  --petal:#ffd6e2;
+  --rose:#ff4f8b;
+  --fuchsia:#d6247a;
+  --coral:#ff7a59;
+  --gold:#d9a23a;
+  --gold-hi:#ffe08a;
+  --plum:#4a1838;
+  --plum-soft:#7a4566;
+  --leaf:#3fa36b;
+  --card:#fffafc;
+  --script:'Great Vibes','Marck Script',cursive;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--blush);
+  color:var(--plum);
+  font-family:var(--serif);
+  font-size:19px;
+  line-height:1.55;
+  overflow-x:clip;
+  -webkit-tap-highlight-color:transparent;
+}
+body.locked{overflow:hidden;height:100%}
+
+/* ===== слои эффектов ===== */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ===== ИНТРО: конверт ===== */
+#intro{
+  position:fixed;inset:0;z-index:40;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:
+    radial-gradient(120% 80% at 50% 0%, #ff8fb5 0%, transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, #ffb38a 0%, transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, #c86bff 0%, transparent 55%),
+    linear-gradient(160deg,#ff5d95,#f04a7d 45%,#d6247a);
+  transition:opacity .9s ease, visibility .9s;
+  overflow:hidden;
+}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-top{
+  text-align:center;color:#fff;
+  text-shadow:0 2px 14px rgba(120,0,50,.35);
+  position:relative;z-index:3;
+}
+.intro-top small{
+  display:block;font-family:var(--sans);font-size:12px;letter-spacing:.32em;text-transform:uppercase;opacity:.95
+}
+.intro-top b{
+  display:block;font-family:var(--script);font-weight:400;font-size:clamp(44px,12vw,64px);line-height:1.1;margin-top:6px
+}
+
+.env-wrap{position:relative;width:min(86vw,400px);aspect-ratio:1.45/1;z-index:2;perspective:1400px}
+.env{position:absolute;inset:0;transition:transform .8s ease}
+.env-back,.env-front,.env-flap{position:absolute;inset:0;border-radius:10px}
+.env-back{
+  background:linear-gradient(180deg,#f7b9cb,#f3a2bb);
+  box-shadow:0 30px 60px rgba(90,0,40,.35), 0 8px 18px rgba(90,0,40,.25);
+}
+.letter{
+  position:absolute;left:6%;right:6%;top:8%;height:86%;
+  background:var(--card);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 4px 18px rgba(120,20,60,.18);
+  border:1.5px solid var(--gold);
+  outline:1px solid rgba(217,162,58,.45);outline-offset:-8px;
+  z-index:2;
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1) 1s;
+  text-align:center;
+}
+.letter span{font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--plum-soft)}
+.letter b{font-family:var(--script);font-weight:400;font-size:clamp(30px,9vw,42px);color:var(--fuchsia);line-height:1.1}
+.env-front{
+  z-index:3;
+  background:
+    linear-gradient(155deg,transparent 49.6%,rgba(255,255,255,.35) 50%,transparent 50.6%),
+    linear-gradient(25deg,transparent 49.6%,rgba(255,255,255,.35) 50%,transparent 50.6%),
+    linear-gradient(180deg,#ffc9d8,#ffb1c8);
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+}
+.env-flap{
+  z-index:4;height:62%;
+  background:linear-gradient(180deg,#ffd3df,#ffb9cc);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:50% 0;
+  transition:transform .9s cubic-bezier(.5,0,.3,1) .35s, z-index 0s .8s;
+  filter:drop-shadow(0 4px 6px rgba(120,0,50,.2));
+}
+.env-gold{position:absolute;inset:0;border-radius:10px;border:2px solid rgba(255,224,138,.9);z-index:5;pointer-events:none;
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.15);transition:opacity .6s .3s}
+.seal{
+  position:absolute;left:50%;top:62%;z-index:6;
+  width:clamp(84px,24vw,104px);aspect-ratio:1;transform:translate(-50%,-50%);
+  border:0;border-radius:50%;cursor:pointer;padding:0;
+  background:
+    radial-gradient(circle at 35% 30%,#ff6f9b 0%,#d6164f 45%,#9b0a37 100%);
+  box-shadow:0 6px 16px rgba(90,0,30,.45), inset 0 -4px 8px rgba(0,0,0,.25), inset 0 3px 6px rgba(255,255,255,.3);
+  color:var(--gold-hi);
+  font-family:var(--script);font-size:clamp(26px,7vw,32px);
+  display:grid;place-items:center;
+  transition:transform .5s cubic-bezier(.5,-0.4,.5,1.4), opacity .45s;
+  animation:sealPulse 2.2s ease-in-out infinite;
+}
+.seal::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px dashed rgba(255,224,138,.7)}
+.seal::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:ring 2.2s ease-out infinite}
+.seal:focus-visible{outline:3px solid #fff;outline-offset:6px}
+@keyframes sealPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+
+.hint{
+  position:relative;z-index:3;margin:0;
+  font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#fff;
+  display:flex;align-items:center;gap:10px;
+  animation:hintBob 1.6s ease-in-out infinite;
+}
+.hint svg{width:22px;height:22px}
+@keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* открытие */
+#intro.open .seal{transform:translate(-50%,-50%) scale(0) rotate(-40deg);opacity:0;animation:none}
+#intro.open .env-flap{transform:rotateX(180deg);z-index:1}
+#intro.open .letter{transform:translateY(-62%)}
+#intro.open .hint,#intro.open .intro-top{opacity:0;transition:opacity .4s}
+#intro.open .env-gold{opacity:0}
+#intro.open .env{transform:translateY(16%)}
+
+/* цветы на интро */
+.cluster{position:absolute;pointer-events:none;z-index:1}
+.cluster svg{position:absolute;overflow:visible}
+.sway{animation:sway 6s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+/* ===== ГЛАВНАЯ ===== */
+main{
+  position:relative;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:40px 120px;
+  display:flex;flex-direction:column;align-items:center;gap:56px;
+  background:
+    radial-gradient(60% 40% at 0% 0%, #ffd3e2 0%, transparent 70%),
+    radial-gradient(50% 35% at 100% 20%, #ffe1cf 0%, transparent 70%),
+    radial-gradient(60% 40% at 0% 60%, #f1dcff 0%, transparent 70%),
+    radial-gradient(60% 40% at 100% 90%, #ffd6e2 0%, transparent 70%),
+    var(--blush);
+}
+.card{
+  position:relative;width:100%;max-width:560px;
+  background:var(--card);
+  border-radius:22px;
+  padding:52px clamp(22px,6vw,48px) 48px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(160,30,90,.12), 0 2px 8px rgba(160,30,90,.08);
+  border:1px solid rgba(217,162,58,.35);
+}
+.card::before{
+  content:"";position:absolute;inset:10px;border-radius:16px;
+  border:1px solid rgba(217,162,58,.4);pointer-events:none;
+}
+.card > .cluster{z-index:2}
+.card-inner{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:18px}
+
+.eyebrow{
+  font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--fuchsia);margin:0
+}
+h1,h2{margin:0;font-weight:400;text-wrap:balance}
+h2{font-family:var(--script);font-size:clamp(42px,11vw,58px);line-height:1.05;color:var(--fuchsia)}
+p{margin:0;max-width:34ch;text-wrap:pretty}
+
+/* foil-текст */
+.foil{
+  background:linear-gradient(100deg,#b8781a 0%,#f5c04a 22%,#fff1b8 32%,#e2a63a 44%,#b8781a 58%,#f5c04a 76%,#fff1b8 86%,#c98a24 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:foil 5s linear infinite;
+}
+@keyframes foil{to{background-position:-220% 0}}
+
+/* HERO */
+.hero{padding-top:70px;padding-bottom:64px}
+.hero .names{
+  font-family:var(--script);font-size:clamp(64px,19vw,104px);line-height:.95;
+  display:flex;flex-direction:column;align-items:center;
+  filter:drop-shadow(0 2px 0 rgba(140,80,0,.12));
+}
+.hero .amp{font-size:.55em;line-height:1;color:var(--rose);-webkit-text-fill-color:var(--rose)}
+.hero .date-line{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--sans);font-weight:500;letter-spacing:.24em;font-size:14px;color:var(--plum)
+}
+.hero .date-line i{display:block;width:40px;height:1px;background:var(--gold)}
+.hero p{font-style:italic;font-size:21px;color:var(--plum-soft)}
+
+/* календарь */
+.cal{width:100%;max-width:330px;font-family:var(--sans)}
+.cal-title{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.06em;margin-bottom:12px;text-transform:capitalize}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 2px;font-size:14px;font-variant-numeric:tabular-nums}
+.cal-grid .wd{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--fuchsia);text-transform:uppercase}
+.cal-grid .d{height:36px;display:grid;place-items:center;color:var(--plum);position:relative}
+.cal-grid .d.wed{color:#fff;font-weight:600;z-index:0}
+.cal-grid .d.wed::before{
+  content:"";position:absolute;z-index:-1;width:42px;height:42px;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff6f9b'/%3E%3Cstop offset='1' stop-color='%23d6247a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 29S1 19.6 1 9.6C1 4.8 4.8 1 9.3 1c2.8 0 5.2 1.4 6.7 3.6C17.5 2.4 19.9 1 22.7 1 27.2 1 31 4.8 31 9.6 31 19.6 16 29 16 29z'/%3E%3C/svg%3E");
+  animation:beat 1.4s ease-in-out infinite;
+}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+
+/* обратный отсчёт */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:400px}
+.count div{
+  background:linear-gradient(160deg,#ff6f9b,#d6247a);
+  color:#fff;border-radius:16px;padding:14px 4px 10px;
+  box-shadow:0 8px 18px rgba(214,36,122,.28), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.count b{display:block;font-family:var(--serif);font-size:clamp(30px,9vw,40px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.count span{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;opacity:.95}
+
+/* программа */
+.timeline{list-style:none;margin:0;padding:0;width:100%;max-width:380px;position:relative;display:flex;flex-direction:column;gap:22px;text-align:left}
+.timeline::before{content:"";position:absolute;left:75px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--rose),var(--gold))}
+.timeline li{display:grid;grid-template-columns:62px 28px 1fr;align-items:start;gap:0 0}
+.timeline time{font-family:var(--sans);font-weight:600;font-size:15px;color:var(--fuchsia);padding-top:3px;font-variant-numeric:tabular-nums}
+.timeline .dot{width:16px;height:16px;border-radius:50%;margin:5px 0 0 6px;background:var(--card);border:3px solid var(--rose);box-shadow:0 0 0 4px rgba(255,79,139,.15);position:relative;z-index:1}
+.timeline strong{display:block;font-size:22px;font-weight:600;line-height:1.2}
+.timeline small{display:block;font-size:16px;color:var(--plum-soft);font-style:italic}
+
+/* место */
+.venue-name{font-size:28px;font-weight:600;line-height:1.2}
+.venue-addr{font-style:italic;color:var(--plum-soft)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;text-decoration:none;border:0;cursor:pointer;
+  padding:16px 28px;border-radius:999px;
+  background:linear-gradient(120deg,#ff4f8b,#d6247a 60%,#ff7a59);
+  background-size:200% 100%;
+  box-shadow:0 10px 22px rgba(214,36,122,.3);
+  transition:transform .2s, box-shadow .2s, background-position .5s;
+}
+.btn:hover{transform:translateY(-2px);background-position:100% 0;box-shadow:0 14px 26px rgba(214,36,122,.38)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+
+/* дресс-код */
+.swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.swatches span{width:46px;height:46px;border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,.12), inset 0 0 0 3px rgba(255,255,255,.7)}
+
+/* финал */
+.final .names-sm{font-family:var(--script);font-size:clamp(48px,14vw,72px);line-height:1}
+
+.divider{width:180px;height:24px;opacity:.9}
+
+/* музыка */
+.music{
+  position:fixed;z-index:45;
+  right:calc(16px + env(safe-area-inset-right,0px));
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(140deg,#ff6f9b,#d6247a);color:#fff;
+  box-shadow:0 8px 20px rgba(214,36,122,.4);
+  display:grid;place-items:center;
+}
+.music svg{width:24px;height:24px}
+.music.on svg{animation:spin 4s linear infinite}
+.music:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.credit{font-family:var(--sans);font-size:11px;line-height:1.6;color:var(--plum-soft);text-align:center;max-width:44ch;opacity:.8;margin-top:-30px}
+.credit a{color:inherit}
+
+/* появление */
+.reveal{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<svg class="defs" aria-hidden="true"><defs id="flowerDefs"></defs></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- ===== КОНВЕРТ ===== -->
+<section id="intro" aria-label="Конверт с приглашением">
+  <div class="intro-top">
+    <small>Вам письмо</small>
+    <b data-k="guestLine">с любовью</b>
+  </div>
+  <div class="env-wrap" id="envWrap">
+    <div class="env">
+      <div class="env-back"></div>
+      <div class="letter">
+        <span>Приглашение на свадьбу</span>
+        <b data-k="couple">Амир &amp; Азиза</b>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-gold"></div>
+      <button class="seal" id="seal" aria-label="Открыть приглашение" data-k="initials">А&amp;А</button>
+    </div>
+  </div>
+  <p class="hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7l-2.6-4a1.5 1.5 0 0 1 2.5-1.7L9 15"/></svg>
+    Нажмите на печать
+  </p>
+</section>
+
+<!-- ===== ПРИГЛАШЕНИЕ ===== -->
+<main id="main" aria-label="Свадебное приглашение">
+
+  <article class="card hero" data-flowers="hero">
+    <div class="card-inner">
+      <p class="eyebrow">Приглашение на свадьбу</p>
+      <h1 class="names foil"><span data-k="groom">Амир</span><span class="amp">&amp;</span><span data-k="bride">Азиза</span></h1>
+      <div class="date-line"><i></i><span data-k="dateDots">15 . 05 . 2027</span><i></i></div>
+      <p>Два сердца, одна история и один день, который мы хотим разделить с вами</p>
+    </div>
+  </article>
+
+  <article class="card" data-flowers="side">
+    <div class="card-inner">
+      <h2 data-k="dear">Дорогие гости!</h2>
+      <p>С огромной радостью приглашаем вас на нашу свадьбу. Этот день станет особенным, и мы очень хотим, чтобы вы были рядом с нами.</p>
+      <svg class="divider" viewBox="0 0 180 24" aria-hidden="true"><path d="M0 12h70M110 12h70" stroke="#d9a23a" stroke-width="1"/><path d="M90 20s-12-7-12-13a6 6 0 0 1 12-1 6 6 0 0 1 12 1c0 6-12 13-12 13z" fill="#ff4f8b"/></svg>
+    </div>
+  </article>
+
+  <article class="card" data-flowers="corner">
+    <div class="card-inner">
+      <p class="eyebrow">Дата торжества</p>
+      <div class="cal">
+        <div class="cal-title" id="calTitle">май 2027</div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <p><span data-k="weekday">суббота</span>, начало в <b data-k="time">17:00</b></p>
+    </div>
+  </article>
+
+  <article class="card" data-flowers="side">
+    <div class="card-inner">
+      <p class="eyebrow">До свадьбы осталось</p>
+      <div class="count" id="count">
+        <div><b id="cd-d">00</b><span>дней</span></div>
+        <div><b id="cd-h">00</b><span>часов</span></div>
+        <div><b id="cd-m">00</b><span>минут</span></div>
+        <div><b id="cd-s">00</b><span>секунд</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-flowers="corner">
+    <div class="card-inner">
+      <h2>Программа дня</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </article>
+
+  <article class="card" data-flowers="side">
+    <div class="card-inner">
+      <p class="eyebrow">Место проведения</p>
+      <div class="venue-name" data-k="venue">Ресторан «Гранд Палас»</div>
+      <p class="venue-addr" data-k="address">г. Ташкент, ул. Примерная, 1</p>
+      <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Открыть на карте
+      </a>
+    </div>
+  </article>
+
+  <article class="card" data-flowers="corner">
+    <div class="card-inner">
+      <h2>Дресс-код</h2>
+      <p>Будем рады, если вы поддержите цветовую гамму нашего праздника</p>
+      <div class="swatches" id="swatches"></div>
+    </div>
+  </article>
+
+  <article class="card final" data-flowers="hero">
+    <div class="card-inner">
+      <h2>Ждём вас!</h2>
+      <p>С любовью,</p>
+      <div class="names-sm foil" data-k="couple">Амир &amp; Азиза</div>
+    </div>
+  </article>
+  <p class="credit">Музыка: А. Вивальди, «Зима», II. Largo. Исполняет John Harrison (скрипка). Запись: <a href="https://commons.wikimedia.org/wiki/File:11_-_Vivaldi_Winter_mvt_2_Largo_-_John_Harrison_violin.ogg" target="_blank" rel="noopener">Wikimedia Commons</a>, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA</a></p>
+</main>
+
+<button class="music" id="music" aria-label="Музыка" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+</button>
+
+<script>
+/* ===================== НАСТРОЙКИ — меняйте здесь ===================== */
+const CONFIG = {
+  groom: 'Амир',
+  bride: 'Азиза',
+  initials: 'А&А',
+  date: '2027-05-15T17:00:00',          // дата и время начала
+  venue: 'Ресторан «Гранд Палас»',
+  address: 'г. Ташкент, ул. Примерная, 1',
+  mapQuery: 'Ташкент ресторан Гранд Палас',
+  rsvpBy: '1 мая 2027',
+  program: [
+    ['17:00', 'Сбор гостей', 'Welcome-фуршет и живая музыка'],
+    ['17:30', 'Церемония', 'Самый трогательный момент дня'],
+    ['18:30', 'Банкет', 'Ужин, танцы и поздравления'],
+    ['22:00', 'Свадебный торт', 'Сладкий финал вечера'],
+  ],
+  dress: ['#ff4f8b', '#ffb38a', '#f5c04a', '#b57bff', '#fff4f6', '#3fa36b'],
+};
+/* ==================================================================== */
+
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wed = new Date(CONFIG.date);
+const MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const WD = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const pad = n => String(n).padStart(2,'0');
+
+/* --- заполнение текстов --- */
+const bind = {
+  groom: CONFIG.groom, bride: CONFIG.bride, initials: CONFIG.initials,
+  couple: `${CONFIG.groom} & ${CONFIG.bride}`,
+  dateDots: `${pad(wed.getDate())} . ${pad(wed.getMonth()+1)} . ${wed.getFullYear()}`,
+  weekday: WD[wed.getDay()][0].toUpperCase() + WD[wed.getDay()].slice(1) + ', ' + wed.getDate() + ' ' + MONTHS_GEN[wed.getMonth()],
+  time: `${pad(wed.getHours())}:${pad(wed.getMinutes())}`,
+  venue: CONFIG.venue, address: CONFIG.address, rsvpBy: CONFIG.rsvpBy,
+};
+document.querySelectorAll('[data-k]').forEach(el => { if (bind[el.dataset.k] != null) el.textContent = bind[el.dataset.k]; });
+$('#mapBtn').href = 'https://yandex.ru/maps/?text=' + encodeURIComponent(CONFIG.mapQuery);
+
+/* --- календарь --- */
+(function(){
+  $('#calTitle').textContent = MONTHS[wed.getMonth()] + ' ' + wed.getFullYear();
+  const g = $('#calGrid');
+  ['пн','вт','ср','чт','пт','сб','вс'].forEach(w => g.insertAdjacentHTML('beforeend', `<div class="wd">${w}</div>`));
+  const first = new Date(wed.getFullYear(), wed.getMonth(), 1);
+  const offset = (first.getDay() + 6) % 7;
+  const days = new Date(wed.getFullYear(), wed.getMonth()+1, 0).getDate();
+  for (let i=0;i<offset;i++) g.insertAdjacentHTML('beforeend','<div class="d"></div>');
+  for (let d=1; d<=days; d++) g.insertAdjacentHTML('beforeend', `<div class="d${d===wed.getDate()?' wed':''}">${d}</div>`);
+})();
+
+/* --- программа и дресс-код --- */
+$('#timeline').innerHTML = CONFIG.program.map(([t,a,b]) =>
+  `<li><time>${t}</time><span class="dot"></span><div><strong>${a}</strong><small>${b}</small></div></li>`).join('');
+$('#swatches').innerHTML = CONFIG.dress.map(c => `<span style="background:${c}" title="${c}"></span>`).join('');
+
+/* --- обратный отсчёт --- */
+function tick(){
+  let s = Math.max(0, Math.floor((wed - Date.now())/1000));
+  $('#cd-d').textContent = Math.floor(s/86400); s%=86400;
+  $('#cd-h').textContent = pad(Math.floor(s/3600)); s%=3600;
+  $('#cd-m').textContent = pad(Math.floor(s/60));
+  $('#cd-s').textContent = pad(s%60);
+}
+tick(); setInterval(tick, 1000);
+
+/* ===================== ЦВЕТЫ ===================== */
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+(function defs(){
+  const ring = (n, rx, ry, cy, fill, off=0, extra='') => Array.from({length:n},(_,i)=>`<ellipse rx="${rx}" ry="${ry}" cy="${cy}" fill="${fill}" transform="rotate(${i*360/n+off})" ${extra}/>`).join('');
+  $('#flowerDefs').innerHTML = `
+    <radialGradient id="cg"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#e9a92c"/></radialGradient>
+    <symbol id="f-peony" viewBox="-50 -50 100 100">
+      ${ring(9,17,27,-19,'var(--p1)',0,'opacity=".95"')}
+      ${ring(7,13,20,-12,'var(--p2)',25)}
+      ${ring(6,8,13,-7,'var(--p1)',10,'opacity=".9"')}
+      <circle r="6" fill="url(#cg)"/>
+    </symbol>
+    <symbol id="f-daisy" viewBox="-50 -50 100 100">
+      ${ring(14,6.5,21,-24,'var(--p1)')}
+      ${ring(14,4,14,-18,'var(--p2)',13,'opacity=".7"')}
+      <circle r="11" fill="url(#cg)"/>
+      <circle r="11" fill="none" stroke="#c98a24" stroke-width="1" stroke-dasharray="1 3"/>
+    </symbol>
+    <symbol id="f-rose" viewBox="-50 -50 100 100">
+      <circle r="40" fill="var(--p1)"/>
+      ${ring(5,22,30,-14,'var(--p2)',0,'opacity=".55"')}
+      <circle r="28" fill="var(--p1)" stroke="var(--p2)" stroke-width="2"/>
+      ${ring(4,14,20,-8,'var(--p2)',45,'opacity=".6"')}
+      <circle r="17" fill="var(--p1)" stroke="var(--p2)" stroke-width="2"/>
+      <path d="M-8 2a9 9 0 1 1 9 8" fill="none" stroke="var(--p2)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle r="4" fill="var(--p2)"/>
+    </symbol>
+    <symbol id="f-blossom" viewBox="-50 -50 100 100">
+      ${ring(5,15,20,-18,'var(--p1)')}
+      <circle r="9" fill="var(--p2)"/>
+      ${Array.from({length:6},(_,i)=>`<circle r="2.2" cx="${Math.cos(i)*5}" cy="${Math.sin(i)*5}" fill="#fff3b0"/>`).join('')}
+    </symbol>
+    <symbol id="f-leaf" viewBox="-50 -50 100 100">
+      <path d="M-48 0C-22-26 22-26 48 0C22 26-22 26-48 0Z" fill="var(--g)"/>
+      <path d="M-44 0H40" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
+      ${[-24,-6,12].map(x=>`<path d="M${x} 0l12 -9M${x} 0l12 9" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>`).join('')}
+    </symbol>
+    <symbol id="f-berry" viewBox="-50 -50 100 100">
+      <path d="M0 48C0 20-4 0-10-30" stroke="var(--g)" stroke-width="3" fill="none"/>
+      ${[[-10,-30],[6,-18],[-14,-10],[4,2],[-6,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--p1)"/><circle cx="${x-2}" cy="${y-2}" r="2" fill="#fff" opacity=".6"/>`).join('')}
+    </symbol>`;
+})();
+
+const PAL = [
+  ['#ff4f8b','#ffc2d6'],  // ярко-розовый
+  ['#ff7a59','#ffd0b8'],  // коралл
+  ['#d6247a','#ff8fb5'],  // фуксия
+  ['#ffb38a','#fff0e4'],  // персик
+  ['#b57bff','#ead9ff'],  // сирень
+  ['#fff4f6','#ffd6e2'],  // белый
+  ['#f5c04a','#fff1b8'],  // золото
+];
+const GREENS = ['#3fa36b','#6cc28a','#2f8a58'];
+const TYPES = ['peony','rose','daisy','peony','rose','blossom'];
+
+function el(type, size, x, y, rot, p, g, cls=''){
+  const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','-50 -50 100 100');
+  s.setAttribute('width', size); s.setAttribute('height', size);
+  s.style.cssText = `left:${x - size/2}px;top:${y - size/2}px;transform:rotate(${rot}deg);--p1:${p?p[0]:''};--p2:${p?p[1]:''};--g:${g||''};animation-delay:${(-Math.random()*6).toFixed(2)}s`;
+  if (cls) s.setAttribute('class', cls);
+  s.innerHTML = `<use href="#f-${type}"/>`;
+  return s;
+}
+/* букет вокруг точки (x,y): angle — направление «наружу» */
+function bouquet(host, x, y, scale, seed, angle){
+  const r = rng(seed);
+  const c = document.createElement('div');
+  c.className = 'cluster';
+  c.style.cssText = `left:${x}px;top:${y}px;width:0;height:0`;
+  const pick = a => a[Math.floor(r()*a.length)];
+  const at = (a, d) => [Math.cos(a*Math.PI/180)*d, Math.sin(a*Math.PI/180)*d];
+  // скромно: 3 листа, 2 крупных цветка, 1 маленький
+  [-55, 0, 55].forEach(off => {
+    const a = angle + off + (r()-.5)*12, [x,y] = at(a, 62*scale);
+    c.appendChild(el('leaf', 80*scale, x, y, a, null, pick(GREENS), 'sway'));
+  });
+  const big = ['peony','rose'];
+  [[-22, 30, 120], [30, 44, 92]].forEach(([off, d, sz], i) => {
+    const [x,y] = at(angle + off, d*scale);
+    c.appendChild(el(big[(seed+i)%2], sz*scale, x, y, r()*360, PAL[(seed*3+i*2)%5], null, 'sway'));
+  });
+  { const [x,y] = at(angle - 70, 70*scale); c.appendChild(el('blossom', 30*scale, x, y, r()*360, pick(PAL))); }
+  host.appendChild(c);
+}
+
+function decorate(){
+  document.querySelectorAll('.cluster').forEach(c => c.remove());
+  const vw = innerWidth, k = Math.min(1.25, Math.max(.7, vw/520));
+  // интро
+  const intro = $('#intro');
+  if (!intro.classList.contains('gone')){
+    const W = intro.clientWidth, H = intro.clientHeight;
+    bouquet(intro, 0, 0, 1.4*k, 11, 45);
+    bouquet(intro, W, H, 1.4*k, 14, -135);
+    // один букет на конверте
+    const env = $('#envWrap');
+    bouquet(env, env.clientWidth*0.04, env.clientHeight*0.96, .75*k, 21, -60);
+  }
+  // карточки: по одному крупному букету в углу, у главной — два
+  document.querySelectorAll('.card').forEach((card, i) => {
+    const w = card.clientWidth, h = card.clientHeight, t = card.dataset.flowers, s = .8*k;
+    if (t === 'hero'){
+      bouquet(card, w-16, 16, s, 200+i, 135);
+      bouquet(card, 16, h-16, s, 400+i, -45);
+    } else if (i % 2){
+      bouquet(card, w-14, 14, s*.85, 500+i, 135);
+    } else {
+      bouquet(card, 14, h-14, s*.85, 700+i, -45);
+    }
+  });
+}
+decorate();
+let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(decorate, 150); });
+document.fonts && document.fonts.ready.then(decorate);
+
+/* ===================== БЛЁСТКИ, ЛЕПЕСТКИ, КОНФЕТТИ ===================== */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let W=0, H=0, DPR=1;
+function size(){ DPR = Math.min(2, devicePixelRatio||1); W = innerWidth; H = innerHeight; cv.width = W*DPR; cv.height = H*DPR; cx.setTransform(DPR,0,0,DPR,0,0); }
+size(); addEventListener('resize', size);
+
+const GLIT = ['#ffe08a','#fff','#ffd1e0','#f5c04a','#ffb38a'];
+const PET = ['#ff6f9b','#ff9ab8','#ffb38a','#d6247a','#ffc2d6','#c99bff'];
+const stars = Array.from({length: reduce?0:40}, () => ({x:Math.random(), y:Math.random(), r:1+Math.random()*2.6, p:Math.random()*6.28, s:.8+Math.random()*2, c:GLIT[Math.floor(Math.random()*GLIT.length)], vy:.02+Math.random()*.05}));
+const petals = Array.from({length: reduce?0:10}, () => newPetal(true));
+let confetti = [];
+function newPetal(init){ return {x:Math.random()*innerWidth, y:init? Math.random()*innerHeight : -20, w:7+Math.random()*7, vy:.5+Math.random()*1, vx:-.3+Math.random()*.6, a:Math.random()*6.28, va:-.03+Math.random()*.06, sw:Math.random()*6.28, c:PET[Math.floor(Math.random()*PET.length)]}; }
+
+function sparkle(x,y,r,c,alpha){
+  cx.globalAlpha = alpha; cx.fillStyle = c;
+  cx.beginPath();
+  cx.moveTo(x, y-r*2.4); cx.quadraticCurveTo(x, y, x+r*2.4, y); cx.quadraticCurveTo(x, y, x, y+r*2.4); cx.quadraticCurveTo(x, y, x-r*2.4, y); cx.quadraticCurveTo(x, y, x, y-r*2.4);
+  cx.fill();
+  cx.globalAlpha = alpha*.5; cx.beginPath(); cx.arc(x,y,r*.9,0,6.28); cx.fill();
+}
+function heart(x,y,s){
+  cx.beginPath(); cx.moveTo(x, y+s*.3);
+  cx.bezierCurveTo(x, y, x-s*.5, y, x-s*.5, y+s*.3);
+  cx.bezierCurveTo(x-s*.5, y+s*.6, x, y+s*.75, x, y+s);
+  cx.bezierCurveTo(x, y+s*.75, x+s*.5, y+s*.6, x+s*.5, y+s*.3);
+  cx.bezierCurveTo(x+s*.5, y, x, y, x, y+s*.3); cx.fill();
+}
+function burst(x, y, n=160){
+  if (reduce) return;
+  const cols = ['#ff4f8b','#f5c04a','#ff7a59','#b57bff','#ffe08a','#d6247a','#fff','#6cc28a'];
+  for (let i=0;i<n;i++){
+    const a = Math.random()*Math.PI*2, v = 4+Math.random()*9;
+    confetti.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 6, g:.22, a:Math.random()*6.28, va:-.2+Math.random()*.4,
+      s:6+Math.random()*8, t: Math.random()<.3?'h':(Math.random()<.5?'r':'s'), c:cols[Math.floor(Math.random()*cols.length)], life:1});
+  }
+}
+let t0 = performance.now();
+function frame(now){
+  const t = (now - t0)/1000;
+  cx.clearRect(0,0,W,H);
+  // блёстки
+  for (const s of stars){
+    s.y -= s.vy/100; if (s.y < -0.02) { s.y = 1.02; s.x = Math.random(); }
+    const a = Math.max(0, Math.sin(t*s.s + s.p));
+    if (a > .05) sparkle(s.x*W, s.y*H, s.r, s.c, a*.95);
+  }
+  // лепестки
+  for (const p of petals){
+    p.sw += .02; p.x += p.vx + Math.sin(p.sw)*.6; p.y += p.vy; p.a += p.va;
+    if (p.y > H+20) Object.assign(p, newPetal(false));
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.scale(1, Math.abs(Math.cos(p.sw*1.3))*.6+.4);
+    cx.globalAlpha = .85; cx.fillStyle = p.c;
+    cx.beginPath(); cx.ellipse(0,0,p.w,p.w*.6,0,0,6.28); cx.fill();
+    cx.globalAlpha = .35; cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(-p.w*.3,-p.w*.15,p.w*.35,p.w*.15,0,0,6.28); cx.fill();
+    cx.restore();
+  }
+  // конфетти
+  for (const c of confetti){
+    c.vx *= .985; c.vy = c.vy*.985 + c.g; c.x += c.vx; c.y += c.vy; c.a += c.va; c.life -= .004;
+    cx.save(); cx.translate(c.x, c.y); cx.rotate(c.a); cx.globalAlpha = Math.max(0, Math.min(1, c.life*1.5)); cx.fillStyle = c.c;
+    if (c.t==='h') heart(0, -c.s/2, c.s*1.4);
+    else if (c.t==='r') cx.fillRect(-c.s/2, -c.s/4, c.s, c.s/2);
+    else sparkle(0,0,c.s/5,c.c,cx.globalAlpha);
+    cx.restore();
+  }
+  confetti = confetti.filter(c => c.life > 0 && c.y < H+40);
+  cx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ===================== МУЗЫКА: Вивальди, «Зима», II ч. Largo =====================
+   Если рядом с index.html лежит файл winter.mp3 — играет настоящая запись.
+   Если файла нет — играет встроенное переложение Largo (скрипка + пиццикато). */
+const Music = (() => {
+  const track = new Audio('winter.mp3');
+  track.loop = true; track.preload = 'auto'; track.volume = .8;
+  let useFile = true;
+  track.addEventListener('error', () => { useFile = false; });
+
+  let ac, master, timer, pos = 0, next = 0, on = false, mode = '';
+  const E = 0.46; // длительность восьмой (Largo)
+  const hz = m => 440*Math.pow(2,(m-69)/12);
+  // мелодия: [нота, длительность в восьмых], 8 тактов по 8 восьмых, ми-бемоль мажор
+  const MEL = [
+    [75,3],[74,.5],[75,.5],[77,2],[79,2],
+    [77,3],[75,.5],[77,.5],[79,2],[74,2],
+    [80,3],[79,.5],[77,.5],[79,2],[75,2],
+    [77,2],[74,2],[75,4],
+    [79,3],[80,.5],[79,.5],[77,2],[75,2],
+    [72,3],[75,.5],[80,.5],[79,2],[77,2],
+    [77,2],[79,1],[77,1],[75,2],[74,2],
+    [75,6],[70,2],
+  ];
+  const NOTES = []; { let s = 0; for (const [m,d] of MEL){ NOTES.push({s, d, m}); s += d; } }
+  const LOOP = 64;
+  // аккорды пиццикато по тактам: [бас, звуки аккорда]
+  const CH = [[51,[63,67,70]],[46,[62,65,68]],[44,[60,63,68]],[46,[62,65,70]],[48,[60,63,67]],[44,[60,63,68]],[46,[62,65,70]],[51,[63,67,70]]];
+
+  function pluck(m, t, vol){
+    const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+    o.type = 'triangle'; o.frequency.value = hz(m);
+    f.type = 'lowpass'; f.frequency.value = 1400;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+0.006); g.gain.exponentialRampToValueAtTime(0.0001, t+0.45);
+    o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t+0.5);
+  }
+  function violin(m, t, dur){
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+    const lfo = ac.createOscillator(), lg = ac.createGain();
+    o.type = 'sawtooth'; o2.type = 'sawtooth';
+    o.frequency.value = hz(m); o2.frequency.value = hz(m); o2.detune.value = 6;
+    lfo.frequency.value = 5.4; lg.gain.value = hz(m)*0.006;
+    lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+    f.type = 'lowpass'; f.frequency.value = 2400; f.Q.value = .7;
+    const end = t + dur;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(.07, t + Math.min(.12, dur*.3));
+    g.gain.setValueAtTime(.065, Math.max(t+.13, end-.12));
+    g.gain.linearRampToValueAtTime(0.0001, end + .08);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(master);
+    [o,o2,lfo].forEach(x => { x.start(t); x.stop(end+.12); });
+  }
+  function schedule(){
+    while (next < ac.currentTime + 0.5){
+      const p = pos % LOOP, bar = Math.floor(p/8), i = p % 8, [bass, ch] = CH[bar];
+      if (i===0 || i===4) pluck(bass, next, .22);
+      pluck(ch[i%3], next, .09);
+      for (const n of NOTES) if (n.s >= p && n.s < p+1) violin(n.m, next + (n.s-p)*E, n.d*E);
+      next += E; pos++;
+    }
+  }
+  function synthStart(){
+    try{
+      ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+      if (!master){
+        master = ac.createGain(); master.gain.value = .7;
+        const d = ac.createDelay(); d.delayTime.value = .31; const fb = ac.createGain(); fb.gain.value = .3;
+        master.connect(ac.destination); master.connect(d); d.connect(fb); fb.connect(d); d.connect(ac.destination);
+      }
+      ac.resume(); next = ac.currentTime + .05; timer = setInterval(schedule, 100); schedule();
+      mode = 'synth'; on = true;
+    }catch(e){ on = false; }
+  }
+  return {
+    start(){
+      on = true;
+      if (useFile){
+        mode = 'file';
+        track.play().catch(() => { useFile = false; if (on) synthStart(); });
+      } else synthStart();
+      return on;
+    },
+    stop(){
+      on = false;
+      track.pause();
+      clearInterval(timer); if (ac) ac.suspend();
+    },
+    get on(){ return on; }
+  };
+})();
+const mBtn = $('#music');
+mBtn.addEventListener('click', () => { if (Music.on) Music.stop(); else Music.start(); mBtn.classList.toggle('on', Music.on); mBtn.setAttribute('aria-label', Music.on ? 'Выключить музыку' : 'Включить музыку'); });
+
+/* ===================== ОТКРЫТИЕ ===================== */
+let opened = false;
+function openInvite(){
+  if (opened) return; opened = true;
+  const intro = $('#intro');
+  intro.classList.add('open');
+  if (Music.start()) { mBtn.classList.add('on'); mBtn.setAttribute('aria-label','Выключить музыку'); }
+  const r = $('#seal').getBoundingClientRect();
+  burst(r.left + r.width/2, r.top + r.height/2, 120);
+  setTimeout(() => {
+    intro.classList.add('gone');
+    document.body.classList.remove('locked');
+    mBtn.hidden = false;
+    scrollTo(0,0);
+    document.querySelectorAll('.card').forEach((c,i) => { c.classList.add('reveal'); c.style.animationDelay = (i<2? i*.15 : 0)+'s'; });
+    burst(innerWidth/2, innerHeight*.35, 220);
+    setTimeout(() => { burst(innerWidth*.2, innerHeight*.5, 90); burst(innerWidth*.8, innerHeight*.5, 90); }, 450);
+    setTimeout(decorate, 50);
+  }, reduce ? 200 : 2600);
+}
+$('#seal').addEventListener('click', openInvite);
+$('#envWrap').addEventListener('click', openInvite);
+
+/* анимация карточек при прокрутке (по умолчанию они видны) */
+if ('IntersectionObserver' in window && !reduce){
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && opened){ const c = e.target; c.classList.remove('reveal'); void c.offsetWidth; c.style.animationDelay='0s'; c.classList.add('reveal'); io.unobserve(c);} }), {threshold:.15});
+  setTimeout(() => document.querySelectorAll('.card').forEach((c,i) => { if (i>1) io.observe(c); }), 2700);
+}
+
+</script>
+</body>
+</html>
